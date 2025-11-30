@@ -1,5 +1,9 @@
 import { QueryClient, QueryFunction } from "@tanstack/react-query";
 
+function getAuthToken(): string | null {
+  return localStorage.getItem("auth-token");
+}
+
 async function throwIfResNotOk(res: Response) {
   if (!res.ok) {
     const text = (await res.text()) || res.statusText;
@@ -12,9 +16,19 @@ export async function apiRequest(
   url: string,
   data?: unknown | undefined,
 ): Promise<Response> {
+  const token = getAuthToken();
+  const headers: Record<string, string> = {};
+  
+  if (data) {
+    headers["Content-Type"] = "application/json";
+  }
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  
   const res = await fetch(url, {
     method,
-    headers: data ? { "Content-Type": "application/json" } : {},
+    headers,
     body: data ? JSON.stringify(data) : undefined,
     credentials: "include",
   });
@@ -29,8 +43,47 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
-    const res = await fetch(queryKey.join("/") as string, {
+    const token = getAuthToken();
+    const headers: Record<string, string> = {};
+    
+    if (token) {
+      headers["Authorization"] = `Bearer ${token}`;
+    }
+    
+    // Build URL with query parameters
+    const [baseUrl, ...params] = queryKey as string[];
+    let url = baseUrl;
+    
+    // If additional params exist, add them as query parameters
+    // Use endpoint-specific parameter mappings
+    if (params.length > 0) {
+      const searchParams = new URLSearchParams();
+      
+      // Determine param names based on endpoint
+      let paramNames: string[];
+      if (baseUrl.includes("/inventory")) {
+        paramNames = ["search", "storeCode", "stockFilter", "page"];
+      } else if (baseUrl.includes("/stock-alerts")) {
+        paramNames = ["storeCode", "severity"];
+      } else {
+        // Default for analytics/dashboard endpoints
+        paramNames = ["startDate", "endDate", "storeCode"];
+      }
+      
+      params.forEach((param, index) => {
+        if (param !== undefined && param !== null && param !== "" && param !== "all") {
+          searchParams.append(paramNames[index] || `param${index}`, String(param));
+        }
+      });
+      const queryString = searchParams.toString();
+      if (queryString) {
+        url = `${baseUrl}?${queryString}`;
+      }
+    }
+    
+    const res = await fetch(url, {
       credentials: "include",
+      headers,
     });
 
     if (unauthorizedBehavior === "returnNull" && res.status === 401) {
