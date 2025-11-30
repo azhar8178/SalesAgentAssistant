@@ -1,0 +1,300 @@
+Project Title:
+
+AI-Powered Sales Agent + Internal Staff Assistant for LoveFurniture Webstores
+
+Project Overview
+
+Build a full-stack web application (hostable on Replit) that provides:
+
+1. AI Sales Agent (Frontend)
+
+A conversational AI widget/app embedded on:
+
+lovefurniture.ie
+
+lovefurniture.co.uk
+
+It must:
+
+Understand all pages, categories, and products from both Magento stores
+
+Answer customer questions conversationally
+
+Recommend products
+
+Provide availability, delivery info, specs
+
+Handle upsells and cross-sells
+
+Emulate a knowledgeable human sales agent
+
+Be lightweight, mobile-friendly, embeddable via <script> tag
+
+Use vector search / retrieval to stay updated with products and pages
+
+2. AI Assistant (Backend, Internal Staff Dashboard)
+
+Accessible only to my team (password protected).
+
+It must provide:
+
+Sales analytics by date range
+
+Hot selling items
+
+Stock levels
+
+Low-stock alerts
+
+Purchase suggestions
+
+Product performance insights
+
+Querying across Odoo ERP and RDS databases
+
+Generate reports on demand
+
+Export to CSV / PDF
+
+Chat interface for internal questions like:
+“What were our top 10 sellers last week?”
+“Which items are below minimum stock?”
+“Show me sales trends for sofas over the last 6 months.”
+
+Tech Stack Requirements
+
+Use:
+
+Frontend: Next.js or React (Replit-friendly)
+
+Backend: Node.js or Python (FastAPI preferred)
+
+Database Connections:
+
+Magento MySQL RDS 1
+
+Odoo PostgreSQL RDS 2
+
+AI Engine: OpenAI (GPT-4.1 or GPT-4.1-mini)
+
+Vector Store: Local JSON vector DB or Supabase / Pinecone integration
+
+Authentication: JWT or simple session auth for staff dashboard
+
+Deployment: Fully runnable on Replit
+
+Data Integrations Needed
+Magento (Two Stores)
+
+Provide endpoints to fetch:
+
+Product info
+
+Stock status
+
+Categories
+
+Prices
+
+Images
+
+Attributes
+
+Delivery rules
+
+Promotions
+
+Best sellers per category
+
+Allow periodic syncing (cron job) to vector DB + internal analytics DB.
+
+Odoo ERP
+
+Connect via PostgreSQL or Odoo External API to fetch:
+
+Inventory levels
+
+Sales orders
+
+Purchase orders
+
+Vendor info
+
+Delivery/lead times
+
+Product master data
+
+RDS Databases
+
+Set up environment variables for both:
+
+MAGENTO_RDS_HOST=
+MAGENTO_RDS_USER=
+MAGENTO_RDS_PASSWORD=
+MAGENTO_RDS_DB=
+
+ODOO_RDS_HOST=
+ODOO_RDS_USER=
+ODOO_RDS_PASSWORD=
+ODOO_RDS_DB=
+
+
+The backend must provide secure data fetchers + caching.
+
+Frontend Requirements
+
+Create a customer-facing chat widget:
+
+Capabilities
+
+Product search + recommendations
+
+Delivery estimates by location
+
+Stock and availability queries
+
+Friendly, persuasive sales tone
+
+View cart / add-to-cart integration (Magento REST API)
+
+Show images + product cards inside chat
+
+Multi-language support (English/Irish optional)
+
+UI
+
+Bubble widget bottom-right corner
+
+Theme color: Love Furniture corporate colors
+
+Responsive
+
+Option to expand to full-screen chat
+
+Backend Requirements
+
+Create a staff dashboard with:
+
+Pages
+
+Login
+
+Home analytics
+
+Chat-based AI assistant
+
+Reports
+
+Sales by period
+
+Top sellers
+
+Stock alerts
+
+Settings
+
+AI Backend Capabilities
+
+Write modular backend endpoints:
+
+/ai/customer-chat
+
+/ai/staff-chat
+
+/analytics/top-sellers
+
+/analytics/stock-levels
+
+/analytics/sales-period
+
+/cron/sync-magento
+
+/cron/sync-odoo
+
+Provide OpenAI function calling definitions for structured responses.
+
+Security
+
+Staff dashboard must be behind authentication
+
+All API keys stored in .env
+
+No public access to backend analytics endpoints
+
+Customer-facing API must sanitize inputs
+
+Rate limiting for public endpoints
+
+Deliverables Replit Should Produce
+
+Replit should generate the following:
+
+1. Complete working codebase:
+
+React/Next.js frontend
+
+FastAPI or Node backend
+
+Chat UI
+
+API routes
+
+Database connectors
+
+Cron sync scripts
+
+AI integration modules
+
+Vector embedding + retrieval system
+
+Admin dashboard pages
+
+Authentication
+
+.env.example file
+
+Dockerfile or Replit run configuration
+
+2. Instructions & Documentation
+
+Replit must output:
+
+Setup steps
+
+How to run locally & in Replit
+
+How to embed the widget into Magento themes
+
+How to connect to RDS + Odoo
+
+How to sync product data
+
+Example .env values
+
+Example customer conversations
+
+Example staff analytics prompts
+
+3. Testing Tools
+
+Postman collection or API examples
+
+Unit tests for key backend modules
+
+Sample data import scripts
+
+Style and Structure
+
+Replit should:
+
+Provide full source code
+
+Create the file tree
+
+Include comments in the code
+
+Use clean architecture
+
+Explain each step
+
+Ask clarifying questions if needed
